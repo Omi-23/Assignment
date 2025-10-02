@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Tailwind Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <script>
+    // Enable dark mode class strategy if needed
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script> -->
+  <!-- Heroicons CDN for icons -->
+  <!-- <script src="https://unpkg.com/feather-icons"></script> -->
+</head>
+
+<body class="bg-gradient-to-r from-white to-orange-200 font-poppins">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 h-16">
+      <div class="text-2xl font-extrabold text-gray-900">
+        <span class="text-yellow-900 drop-shadow-[0_0_10px_rgb(109,67,0)]">Omi</span>
+      </div>
+      <div class="hidden md:flex space-x-10 text-gray-900 font-medium">
+        <a href="#home" class="hover:text-yellow-900 transition">Home</a>
+        <a href="#products" class="hover:text-yellow-900 transition">Products</a>
+        <a href="#reviews" class="hover:text-yellow-900 transition">Reviews</a>
+        <a href="#contact" class="hover:text-yellow-900 transition">Contact</a>
+      </div>
+      <!-- Contact Button for desktop -->
+      <div class="hidden md:block">
+        <a href="#contact"
+          class="bg-yellow-900 text-white px-6 py-2 rounded-full border-2 border-yellow-900 hover:bg-transparent hover:text-yellow-900 transition font-semibold">Contact</a>
+      </div>
+
+      <!-- Mobile hamburger menu -->
+      <div class="md:hidden flex items-center">
+        <button id="menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="focus:outline-none">
+          <svg class="w-8 h-8 text-yellow-900" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4 space-y-3">
+      <a href="#home" class="block text-gray-900 font-medium hover:text-yellow-900 transition">Home</a>
+      <a href="#products" class="block text-gray-900 font-medium hover:text-yellow-900 transition">Products</a>
+      <a href="#reviews" class="block text-gray-900 font-medium hover:text-yellow-900 transition">Reviews</a>
+      <a href="#contact" class="block w-full text-center bg-yellow-900 text-white py-2 rounded-full font-semibold hover:bg-transparent hover:text-yellow-900 border-2 border-yellow-900 transition">Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-16">
+
+    <!-- Sliding Banner / Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="relative h-[60vh] md:h-[75vh] bg-yellow-50 flex items-center justify-center">
+        <!-- Background images sliding handled by pure CSS or manually changed by JS (not allowed here). We do simple background with text for beginner style -->
+        <div class="max-w-6xl mx-auto px-6 text-center md:text-left">
+          <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+            Welcome to <span class="text-yellow-900 drop-shadow-[0_0_10px_rgb(109,67,0)]">Omi Store</span>
+          </h1>
+          <p class="text-lg md:text-xl mb-6 text-gray-700 max-w-xl mx-auto md:mx-0">
+            Discover quality products at unbeatable prices.
+          </p>
+          <a href="#products"
+            class="inline-block bg-yellow-900 text-white px-8 py-3 rounded-lg font-semibold hover:bg-yellow-800 transition">
+            Shop Now
+          </a>
+        </div>
+        <!-- Simple fade effect: We only show single banner for beginner, slide can be enhanced via JS if allowed -->
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-12">Our Products</h2>
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <!-- Repeat this card for 9 products -->
+        <!-- Product Card -->
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://m.media-amazon.com/images/I/81WzU5YPeuL._AC_SX679_.jpg" alt="Product 1"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 1</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 1 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$49.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://m.media-amazon.com/images/I/81EoG2LhiTL._AC_SY300_SX300_QL70_FMwebp_.jpg" alt="Product 2"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 2</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 2 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$59.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://m.media-amazon.com/images/I/81RJFX6DlaL._AC_SY300_SX300_QL70_FMwebp_.jpg" alt="Product 3"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 3</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 3 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$39.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Repeat with same structure for total 9 cards -->
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://admin.regalfurniturebd.com/storage/uploads/fullsize/2022-09/wdh-363interior-1.jpg" alt="Product 4"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 4</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 4 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$79.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://m.media-amazon.com/images/I/91EYysn-TnL._AC_SX679_.jpg" alt="Product 5"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 5</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 5 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$29.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://hatil-image.s3.ap-southeast-1.amazonaws.com/Nop_Image/Comet-192%20and%20Almond-106%20.png" alt="Product 6"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 6</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 6 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$69.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://image.made-in-china.com/202f0j00WchgLiksJGpu/Hanging-Hammock-Chair-Hand-Woven-Rope-Hammock-Swing-Chair-for-Indoor-Outdoor-Home-Bedroom-Patio-Deck-Garden.webp" alt="Product 7"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 7</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 7 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$99.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://i.etsystatic.com/50711556/r/il/81debc/5843246932/il_570xN.5843246932_9iod.jpg" alt="Product 8"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 8</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 8 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$54.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden transform transition hover:scale-105 hover:shadow-2xl cursor-pointer">
+          <img src="https://media.istockphoto.com/id/1137518423/photo/minimal-bedroom-with-gray-wall-3d-render.jpg?s=612x612&w=0&k=20&c=9Mx5OhaJdMRv0txLCseCyFYaxCrbAuJsP3Gj0xHUuWs=" alt="Product 9"
+            class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-xl text-gray-900 mb-2">Product Title 9</h3>
+            <p class="text-gray-600 mb-4 text-sm">Short description about product 9 goes here.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-yellow-900">$44.99</span>
+              <button
+                class="bg-yellow-900 text-white px-4 py-2 rounded-lg font-semibold hover:bg-yellow-800 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="bg-yellow-50 py-16 px-6">
+      <div class="max-w-7xl mx-auto text-gray-900">
+        <h2 class="text-3xl font-extrabold mb-12">Customer Reviews</h2>
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+          <!-- Review 1 -->
+          <article class="bg-white rounded-lg p-6 shadow-md flex flex-col items-center text-center">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Customer 1"
+              class="w-24 h-24 rounded-full mb-4 object-cover" />
+            <h3 class="font-semibold text-lg text-yellow-900 mb-1">Jane Doe</h3>
+            <div class="flex justify-center mb-3 space-x-1 text-yellow-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21L16.54 13.97L22 9.239L14.81 8.63L12 2L9.19 8.63L2 9.239L7.46 13.97L5.82 21L12 17.27Z" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm italic">"Loved the product quality and fast delivery!"</p>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-white rounded-lg p-6 shadow-md flex flex-col items-center text-center">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Customer 2"
+              class="w-24 h-24 rounded-full mb-4 object-cover" />
+            <h3 class="font-semibold text-lg text-yellow-900 mb-1">M.K Abir</h3>
+            <div class="flex justify-center mb-3 space-x-1 text-yellow-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm italic">"Amazing customer support and quality products."</p>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-white rounded-lg p-6 shadow-md flex flex-col items-center text-center">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Customer 3"
+              class="w-24 h-24 rounded-full mb-4 object-cover" />
+            <h3 class="font-semibold text-lg text-yellow-900 mb-1">Emma Wilson</h3>
+            <div class="flex justify-center mb-3 space-x-1 text-yellow-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.972a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.287 3.973c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.175 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.287-3.973a1 1 0 00-.364-1.118L2.045 9.4c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.972z" />
+              </svg>
+            </div>
+            <p class="text-gray-700 text-sm italic">"Great prices and fast shipping. Will buy again."</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription as CTA Section -->
+    <section class="bg-yellow-900 py-16 px-6 text-center text-white rounded-t-3xl">
+      <div class="max-w-xl mx-auto">
+        <h2 class="text-3xl font-extrabold mb-4">Join Our Newsletter</h2>
+        <p class="mb-8 text-lg">Subscribe now to get exclusive offers and updates!</p>
+        <form
+          class="flex flex-col sm:flex-row max-w-md mx-auto gap-4 justify-center items-center"
+          action="#" method="post">
+          <input type="email" name="email" required placeholder="Your email"
+            class="w-full sm:flex-1 rounded-lg px-4 py-3 text-yellow-900 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+          <button type="submit"
+            class="bg-yellow-500 hover:bg-yellow-400 text-yellow-900 font-bold rounded-lg px-6 py-3 transition">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-16 text-gray-900">
+      <h2 class="text-3xl font-extrabold mb-8 text-center">Contact Information</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-semibold text-xl">Address</h3>
+            <p class="text-gray-700">aAbir bhai er basha<br />Chittagong, Bangladesh</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-xl">Email</h3>
+            <p class="text-gray-700">contact@omistore.com</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-xl">Phone</h3>
+            <p class="text-gray-700">+880 1234 567 890</p>
+          </div>
+        </div>
+
+        <form action="#" method="post" class="space-y-6">
+          <input type="text" name="name" required placeholder="Your Name"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+          <input type="email" name="email" required placeholder="Your Email"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+          <textarea name="message" rows="5" required placeholder="Your Message"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-500"></textarea>
+          <button type="submit"
+            class="bg-yellow-900 text-white w-full py-3 rounded-lg font-semibold hover:bg-yellow-800 transition">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-yellow-50 border-t border-yellow-300 py-8 mt-12 text-gray-700">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <p class="text-center md:text-left text-sm">&copy; 2025 Omi, All rights reserved</p>
+      <div class="flex space-x-8 mt-4 md:mt-0 text-sm font-medium">
+        <a href="#home" class="hover:text-yellow-900 transition">Home</a>
+        <a href="#products" class="hover:text-yellow-900 transition">About</a>
+        <a href="#contact" class="hover:text-yellow-900 transition">Contact</a>
+      </div>
+      <div class="flex space-x-6 mt-4 md:mt-0 text-yellow-900">
+        <a href="#" aria-label="Facebook" class="hover:text-yellow-700 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24">
+            <path
+              d="M22.675 0h-21.35c-.733 0-1.325.592-1.325 1.325v21.351c0 .734.592 1.324 1.325 1.324h11.497v-9.294h-3.124v-3.622h3.124V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.467.099 2.797.143v3.24h-1.918c-1.5 0-1.792.713-1.792 1.76v2.309h3.584l-.467 3.622h-3.117v9.294h6.103c.733 0 1.325-.59 1.325-1.324V1.325c0-.733-.592-1.325-1.325-1.325z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter" class="hover:text-yellow-700 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24">
+            <path
+              d="M24 4.557a9.93 9.93 0 01-2.828.775 4.933 4.933 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.917 4.917 0 00-8.38 4.482c-4.083-.205-7.699-2.164-10.124-5.144a4.822 4.822 0 00-.665 2.475c0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 01-2.228-.616v.06a4.92 4.92 0 003.946 4.827 4.996 4.996 0 01-2.224.085 4.926 4.926 0 004.6 3.417A9.86 9.86 0 010 21.54a13.94 13.94 0 007.548 2.209c9.142 0 14.307-7.721 14.307-14.426 0-.22-.005-.438-.015-.655A10.19 10.19 0 0024 4.557z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="hover:text-yellow-700 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37a4 4 0 11-8 0 4 4 0 018 0z" />
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle logic (vanilla JS - minimal needed)
+    const menuBtn = document.getElementById('menu-btn')
+    const mobileMenu = document.getElementById('mobile-menu')
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true'
+      menuBtn.setAttribute('aria-expanded', String(!expanded))
+      mobileMenu.classList.toggle('hidden')
+    })
+  </script>
+</body>
+
+</html>
